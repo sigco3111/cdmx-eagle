@@ -1,60 +1,63 @@
-# CDMX Eagle
+# 테노치티틀란 • 독수리의 비행 (CDMX Eagle 한글판)
 
-Fly over an imagined Tenochtitlan in 1519. Skim the main canal, thread the alleys and launch off a wall with your talons. Pull up above the temples to see the lake and the mountains beyond the city.
+1519년, 상상 속 테노치티틀란 상공을 나는 독수리 비행 게임의 한국어판입니다. 대운하 위를 스치듯 날고, 골목을 가로지르며, 벽에서 발톱으로 차오르세요. 신전 위로 올라가면 호수와 도시 너머의 산들이 보입니다.
 
-[**Play in your browser**](https://nim442.github.io/cdmx-eagle/) · [Design prompts](prompts/) · [120 fps film recipe](capture/) · [Art and historical references](art/REFERENCES.md) · [Credits](CREDITS.md)
+**[브라우저에서 플레이하기](https://sigco3111.github.io/cdmx-eagle/)** · 원작: [nim442/cdmx-eagle](https://github.com/nim442/cdmx-eagle) · 원본 README: [README.en.md](README.en.md)
 
-[![An eagle flying low down the main canal in Tenochtitlan](docs/canal.jpg)](https://nim442.github.io/cdmx-eagle/)
+![테노치티틀란의 대운하를 낮게 나는 독수리 (원작 자료)](docs/canal.jpg)
 
-Use a recent desktop Chrome with hardware acceleration and WebGPU. The first visit downloads about 305 MB of city geometry, lighting and art. The opening screen shows download progress while the renderer prepares the first view. There is no audio.
+> 스크린샷은 원작 저장소의 자료입니다. (스크린샷 캡처가 어려운 WebGPU 환경)
 
-Macs use the compact material shader from the flight film. It keeps the city, controls and flight physics intact while reducing the load on the Metal shader compiler. If graphics startup fails, try [compatibility mode](https://nim442.github.io/cdmx-eagle/?materials=portable). The game can restart once after a graphics interruption. If that fails, use the retry button or expand **Technical details** to see the error.
+## 실행 환경
 
-## First flight
+- 하드웨어 가속과 **WebGPU**가 되는 최신 데스크톱 Chrome이 필요합니다.
+- 첫 방문 시 도시 지오메트리·조명·아트 약 **305MB**를 다운로드합니다. 첫 화면에서 다운로드 진행이 표시됩니다.
+- 오디오는 없습니다.
+- Mac은 비행 필름의 경량 머티리얼 셰이더를 사용합니다. 그래픽 시작에 실패하면 [호환 모드](https://sigco3111.github.io/cdmx-eagle/?materials=portable)를 시도하세요.
 
-Choose **Take flight**. Bank toward the open water with **A** and **D**. Hold **Shift** to skim, then pull back with **S** to clear the rooftops. Try catching a wall with **E** and jumping away with **Space**.
+## 첫 비행
 
-### [Try Realistic flight](https://nim442.github.io/cdmx-eagle/?flight=realistic)
+**비행 시작**을 선택하세요. **A**와 **D**로 탁 트인 물 쪽으로 기울고, **Shift**를 눌러 스킴한 뒤 **S**로 당겨 지붕을 넘으세요. **E**로 벽을 잡고 **Space**로 차고 뛰어보세요.
 
-Select **Realistic** on the title screen or in the flight guide, or press **M** while flying. **Arcade** is the original handling and the default for new players. The game remembers your choice in this browser.
+### [리얼 비행 모드](https://sigco3111.github.io/cdmx-eagle/?flight=realistic)
 
-For a glide like the film, skim the canal, release **Shift** and pull back with **S**. Let the eagle rise with its wings spread. As it spends speed on the climb the nose will dip, even if you keep pulling back. Tap **Space** for a single wingbeat or hold it to sustain the climb. Push forward with **W** to turn height back into speed. A gentler chase camera follows the bank and opens up over the rooftops.
+타이틀 화면이나 비행 가이드에서 **리얼**을 선택하거나, 비행 중 **M**을 누르세요. **아케이드**가 기본 조작입니다. 선택은 이 브라우저에 기억됩니다.
 
-The film uses a scripted path. Here you fly the route yourself. Both modes share the city's wind, close-quarters assists and contact moves.
+필름처럼 활공하려면 운하를 스킴하고 **Shift**를 놓은 뒤 **S**로 당기세요. 상승하며 속도를 쓰면 계속 당겨도 기수가 떨어집니다. **Space**를 탭하면 날갯짓 한 번, 길게 누르면 상승을 이어갑니다. **W**로 밀면 고도를 다시 속도로 바꿉니다.
 
-| Action | Keys |
+| 동작 | 키 |
 | --- | --- |
-| Switch between Arcade and Realistic | M |
-| Bank left or right | A / D |
-| Climb or dive | S / W |
-| Skim, tuck or grab | Shift, E |
-| Flap or jump | Space |
-| Brake or reverse a slide | Q, or E + Q |
-| Slow time | Z |
-| Restart, choose a flight or see the guide | R, Esc, Tab |
-| Guided flight, photo mode or hide instruments | G, V, H |
+| 아케이드 ↔ 리얼 전환 | M |
+| 좌우 기울기 | A / D |
+| 상승 / 하강 | S / W |
+| 스킴, 터크, 잡기 | Shift, E |
+| 날갯짓, 점프 | Space |
+| 제동, 슬라이드 되돌리기 | Q, 또는 E + Q |
+| 슬로우 타임 | Z |
+| 재시작, 비행 선택, 가이드 | R, Esc, Tab |
+| 가이드 비행, 사진 모드, 화면 숨기기 | G, V, H |
 
-## Run from source
+## 한글화 내용
 
-Use Node.js 22.12 or newer and npm. The built game art is checked in. A normal build requires no Blender installation or asset downloads from third parties.
+- 타이틀·HUD·비행 가이드(묘기/탐험/코스/챌린지/조작법), 로딩·오류 화면, 리플레이 하이라이트, 레이스 안내(턴·타이밍 큐), 지도 지명·컴퍼스를 한국어로 번역했습니다.
+- 한글 표시를 위해 **Noto Serif KR**(제목)과 **Noto Sans KR**(본문) 웹폰트를 추가했습니다 (SIL OFL).
+- 원작의 ID·출처 표기는 그대로 유지했습니다.
+- 빌드 검증: 프로덕션 빌드 성공, 게임 로직 테스트 371개 통과(한글화된 큐 문구에 맞게 테스트 기대값 1곳 수정).
+- 실제 플레이 검증은 WebGPU 환경에서 확인이 필요합니다.
+
+## 소스에서 실행
+
+Node.js 22.12 이상과 npm이 필요합니다. 빌드된 게임 아트가 저장소에 포함되어 있어 일반 빌드에는 Blender나 외부 에셋 다운로드가 필요 없습니다.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. For a production build and a local preview, run `npm run build` followed by `npm run preview`. The web build uses relative URLs so you can serve the contents of `dist/` under a subdirectory on any HTTPS host. Serve the binary packs as ordinary static files.
+Vite가 출력하는 로컬 주소를 여세요. 프로덕션 빌드와 로컬 미리보기는 `npm run build` 후 `npm run preview`입니다. 웹 빌드는 상대 URL을 사용하므로 `dist/` 내용을 임의 HTTPS 호스트의 하위 디렉터리에서 서빙할 수 있습니다.
 
-Run `npm test` to check the game logic. Run `npm run live` for the self-contained HTML version. [Build notes](BUILD.md) include the reference checksum and a daylight option.
+`npm test`로 게임 로직을 확인합니다. [빌드 노트](BUILD.md)에 기준 체크섬과 낮 시간대 옵션이 있습니다.
 
-## Inside the game
+## 라이선스·크레딧
 
-- [Game entry point](src/native/game.js) and [renderer](src/native/engine.js) use WebGPU and WGSL.
-- [City](scripts/scenery/), [character](scripts/people/), [eagle](scripts/raptor/), [terrain](scripts/valley/) and [lighting](scripts/lights/) tools build the world. They include experimental studies and offline tools with their own dependencies.
-- [Runtime assets](public/), [source art](art/) and [Blender study](art/Waterfront.blend) are included. Some source importers need the public data and versions listed in their notes.
-- [The prompts](prompts/) show how the project evolved. Other cities mentioned there are separate experiments.
-
-## License
-
-The original project is released under the [MIT License](LICENSE). Third-party materials retain [their own licenses and attribution requirements](CREDITS.md). The city compresses distances and invents details for flight. It is an artistic reconstruction.
-
+원작은 [MIT License](LICENSE)로 공개되었습니다. 서드파티 자료는 [각각의 라이선스와 저작 표기](CREDITS.md)를 따릅니다. 도시는 비행을 위해 거리를 압축하고 세부를 창작한 예술적 재구성입니다.
