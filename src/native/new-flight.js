@@ -7,11 +7,11 @@ const choice=new URLSearchParams(location.search).get('sun')??(high?'high':'low'
 const bar=document.createElement('div')
 bar.id='sunStations'
 bar.setAttribute('role','group')
-bar.setAttribute('aria-label','New flight in different light')
+bar.setAttribute('aria-label','다른 빛에서 새 비행')
 const note=document.createElement('span')
-note.textContent='New light ↗'
+note.textContent='새로운 빛 ↗'
 bar.append(note)
-for(const [key,title] of [['low','Sunrise'],['high','Market'],['court','Court'],['copal','Copal'],['comal','Comal'],['lake','Canal'],['bridge','Bridge']]){
+for(const [key,title] of [['low','일출'],['high','시장'],['court','광장'],['copal','코팔'],['comal','코말'],['lake','운하'],['bridge','다리']]){
   const target=new URL(location.href)
   target.search=''
   target.hash=''
@@ -19,7 +19,7 @@ for(const [key,title] of [['low','Sunrise'],['high','Market'],['court','Court'],
   const b=key===(high?'low':'high')?button:document.createElement('button')
   b.type='button'
   b.textContent=title
-  b.title='New flight in '+title.toLowerCase()+' light, opens a new tab'
+  b.title=b.textContent+'의 빛에서 새 비행, 새 탭에서 열기'
   b.setAttribute('aria-label',b.title)
   b.setAttribute('aria-pressed',String(choice===key))
   b.onclick=()=>window.open(target.href,'_blank','noopener')

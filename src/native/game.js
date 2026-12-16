@@ -64,16 +64,16 @@ function fail(e){
     const retry=recoveryURL(location.href,e)
     if(retry){
       recovering=true
-      message.textContent='Graphics startup was interrupted. Retrying in compatibility mode…'
+      message.textContent='그래픽 시작이 중단되었습니다. 호환 모드로 다시 시도합니다…'
       setTimeout(()=>location.replace(retry),1500)
       return
     }
     message.textContent=compilerInterrupted(e)
-      ?'The graphics driver stopped while preparing the scene. Please try again.'
+      ?'장면을 준비하는 동안 그래픽 드라이버가 멈췄습니다. 다시 시도해 주세요.'
       :text.split('\n')[0].slice(0,250)
     const again=$('loadRetry')
     again.hidden=false
-    again.textContent=navigator.gpu?'Retry in compatibility mode':'Reload'
+    again.textContent=navigator.gpu?'호환 모드로 재시도':'새로고침'
     again.onclick=()=>{
       const next=navigator.gpu?portableURL(location.href):location.href
       if(next===location.href)location.reload()
@@ -82,7 +82,7 @@ function fail(e){
   }
 }
 async function boot(){
- loading('Preparing flight',.01)
+ loading('비행 준비 중',.01)
  const gpu=await graphics(canvas,fail)
  const {device}=gpu
  const boot={adapter:performance.now()}
@@ -95,7 +95,7 @@ async function boot(){
  const launchStats=$('loadBytes')
  function showProgress(){
    if(!assembling||errors.length)return
-   const label=terrain<.55?'Raising the city':plates<.85?'Dressing the streets':'Lighting the valley'
+   const label=terrain<.55?'도시 일으키는 중':plates<.85?'거리 꾸미는 중':'계곡에 빛 입히는 중'
    if(total)launchStats.textContent=(received/1e6).toFixed(1)+' / '+Math.ceil(total/1e6)+' MB'
    const fraction=total ? .02+.46*network+.11*terrain+.09*plates : .02+.37*terrain+.29*plates
    loading(label,fraction)
@@ -111,7 +111,7 @@ async function boot(){
    if(assembling)showProgress()
    else {
      const compiled=gpu.info.preparation?.pipelines.length||0
-     launchStats.textContent=compiled?compiled+' graphics passes ready':'Preparing the first view'
+     launchStats.textContent=compiled?compiled+'개 그래픽 패스 준비됨':'첫 화면 준비 중'
    }
  },130):null
  showProgress()
@@ -125,7 +125,7 @@ async function boot(){
  endTransfer()
  boot.transfer={received,total}
  boot.materials=performance.now()
- loading('Filling the canals',.69)
+ loading('운하 채우는 중',.69)
  const scene=instances(pack)
  const ground=heights()
  const city=buildIsland(scene,ground)
@@ -148,10 +148,10 @@ async function boot(){
  const hud=instruments()
  const lock=markSprig(camera)
  boot.city=performance.now()
- loading('Filling the canals',.76)
+ loading('운하 채우는 중',.76)
  const view=await renderer(gpu,scene,maps,camera,eagle,city,loading)
  boot.renderer=performance.now()
- loading('Opening the sky',.96)
+ loading('하늘 여는 중',.96)
  const debug=window.game={life,leaves,gpu,scene,camera,city,eagle,pilot,p,view,ground,nav,info:gpu.info,ready:false}
  const clock=focusClock()
  const look=glance(debug)
@@ -198,7 +198,7 @@ function selectFlight(realistic,save=false){
     url.searchParams.set('flight',name)
     try{history.replaceState(history.state,'',url)}catch{}
   }
-  if(flying&&!paused)nav.toast(realistic?'Realistic':'Arcade','Flight mode',1.4)
+  if(flying&&!paused)nav.toast(realistic?'리얼':'아케이드','비행 모드',1.4)
 }
 selectFlight(initialMode==='realistic')
 for(const button of handling.children)button.onclick=()=>{
@@ -314,7 +314,7 @@ function pause(open){
     nav.menu()
     hud.menu()
     book.menu()
-    $('resume').textContent=flying?'Resume flight':'Take flight'
+    $('resume').textContent=flying?'비행 재개':'비행 시작'
     if(labels.keys)book.highlightCurrent()
     else $('resume').focus({preventScroll:true})
   }else{
@@ -330,13 +330,13 @@ function activate(action){
 function full(){
   const doc=document.documentElement
   if(document.fullscreenElement)document.exitFullscreen()
-  else if(doc.requestFullscreen)doc.requestFullscreen().catch(()=>nav.toast('Fullscreen unavailable'))
+  else if(doc.requestFullscreen)doc.requestFullscreen().catch(()=>nav.toast('전체 화면을 사용할 수 없습니다'))
   else if(doc.webkitRequestFullscreen)doc.webkitRequestFullscreen()
-  else nav.toast('Fullscreen unavailable')
+  else nav.toast('전체 화면을 사용할 수 없습니다')
 }
 function quality(){
   scale=(scale+1)%3
-  $('quality').textContent='Graphics · '+['Balanced','High','Ultra'][scale]
+  $('quality').textContent='그래픽 · '+['균형','높음','울트라'][scale]
   view.quality(scale)
 }
 $('fly').onclick=begin
@@ -396,7 +396,7 @@ function command(k,e){
   else if(k==='KeyN'&&!e?.repeat&&book.next>=0)activate(()=>nav.free(book.next))
   if(k==='KeyC'){
     mode=(mode+1)%3
-    nav.toast(['Chase','Wide','Eagle view'][mode],'Camera',1.3)
+    nav.toast(['추적','와이드','독수리 시점'][mode],'카메라',1.3)
   }
   if(k==='KeyT'&&!e?.repeat){activate(()=>nav.setCourse(0))}
   if(steerKeys.includes(k)||k==='Enter'){
@@ -554,7 +554,7 @@ function frame(now){
   intervals.push(delta)
   if(guide&&!guide(state,controls)){
     takeOver()
-    nav.toast('Free flight','Take the controls')
+    nav.toast('자유 비행','직접 조종해 보세요')
   }
   if(!flying){
     controls.look=.074*Math.sin(time*.26)+.022
@@ -568,8 +568,8 @@ function frame(now){
   nav.update(time,flying&&!guide&&!waitingForLaunch)
   if(launchNotice){
     if(waitingForLaunch){
-      const retry=labels.keys?'D-pad left to retry':coarse?'↻ to retry':'R to retry'
-      nav.toast(labels.keys?'Steer or click the left stick to glide':coarse?'Tap to glide or steer':'Steer or press Enter to glide',(trials.active?'Race':'Practice')+' · '+retry,.61)
+      const retry=labels.keys?'십자키 왼쪽으로 재시도':coarse?'↻로 재시도':'R로 재시도'
+      nav.toast(labels.keys?'조향하거나 왼쪽 스틱을 눌러 활공':coarse?'탭해 활공 또는 조향':'조향하거나 Enter를 눌러 활공',(trials.active?'레이스':'연습')+' · '+retry,.61)
     }
     launchNotice=false
   }
@@ -584,7 +584,7 @@ function frame(now){
     debug.ready=true
     boot.ready=performance.now()
     if(clockId)clearInterval(clockId)
-    loading('Ready to fly',1)
+    loading('비행 준비 완료',1)
     $('loading').style.opacity=0
     setTimeout(()=>{if(!errors.length)$('loading')?.remove()},850)
   }

@@ -2,7 +2,7 @@ import {moves,places,practice,exploration} from './flight-lessons.js'
 const $=id=>document.getElementById(id)
 const put=(el,value)=>{if(el.textContent!==value)el.textContent=value}
 const tabs=['moves','places','classic','skill','controls']
-const touchLabel={E:'Tuck',W:'Push',S:'Pull',Z:'Focus',Shift:'Skim',J:'Snatch',B:'Back',R:'Retry',Space:'Flap','←':'Left','→':'Right'}
+const touchLabel={E:'터크',W:'밀기',S:'당기기',Z:'포커스',Shift:'스킴',J:'낚아채기',B:'뒤보기',R:'재시도',Space:'날갯짓','←':'왼쪽','→':'오른쪽'}
 const inputKey={E:'tuck',Z:'focus',Shift:'stoop',J:'snatch',Space:'soar'}
 function firstKeys(m){
   if(m.ridge)return 'E W'
@@ -45,9 +45,9 @@ export function flightGuide(nav,city,coarse,pads){
     memory[page]=i
     for(const [k,b] of entries[section].entries())b.classList.toggle('selected',k===i)
     put($('placeName'),m.name)
-    put($('placeTip'),touch&&m.reverse?'Slide from Tuck towards Focus inside the first room. Bank just outside the sill. At 170°, centre the stick and slide back to Tuck.':m.tip)
+    put($('placeTip'),touch&&m.reverse?'첫 방 안에서 터크에서 포커스로 미세요. 창턱 바로 바깥에서 기울이세요. 170°에서 스틱을 가운데로 두고 터크로 다시 미세요.':m.tip)
     const keys=firstKeys(m)
-    put($('startKeys'),keys?'Hold '+keys.split(' ').map(x=>pads?.keys?.[x]||(touch?touchLabel[x]:x)).join(' + '):'Free flight')
+    put($('startKeys'),keys?'길게 '+keys.split(' ').map(x=>pads?.keys?.[x]||(touch?touchLabel[x]:x)).join(' + '):'자유 비행')
     nav.preview(m.id,m.rooms)
   }
   function open(i){
@@ -138,23 +138,23 @@ export function flightGuide(nav,city,coarse,pads){
     const extra=q.done&&(active.boat!=null||active.relay||active.lake&&s.snatches)
     const boat=q.done&&active.lake&&!extra&&(s.target||s.prospect||s.elapsed-q.at>.63)
     const end=extra||q.done
-    const title=end?(extra&&active.lake?'Lake exit  ·  Boat snatch':active.name+'  ·  Complete'):active.name
+    const title=end?(extra&&active.lake?'호수 출구  ·  배 낚아채기':active.name+'  ·  완료'):active.name
     put(name,title)
     put(position,q.done?'✓':q.miss?'':q.n+' / '+q.total)
-    let help=q.miss?q.action:extra?'Hold to look back':boat?'Snatch from a passing boat':q.done?touch?'Open the guide for another flight':'Try the next flight':q.action
+    let help=q.miss?q.action:extra?'길게 눌러 뒤 보기':boat?'지나가는 배에서 낚아채기':q.done?touch?'가이드를 열어 다른 비행':'다음 비행을 해 보세요':q.action
     if(touch&&(active.reverse||active.cross||active.flock&&q.key?.startsWith('E'))){
-      if(q.key==='E Z'&&!input.focus)help='Slide Tuck towards Focus'
-      if(q.action==='Release the turn and Focus')help='Centre and slide back to Tuck'
+      if(q.key==='E Z'&&!input.focus)help='터크에서 포커스로 미세요'
+      if(q.action==='턴과 포커스를 놓으세요')help='가운데로 두고 터크로 다시 미세요'
     }
-    if(touch&&(active.burst||active.relay)&&q.key?.includes('Space'))help='Slide to Flap for speed'
-    if(touch&&active.homeward&&q.key==='Shift Space')help='Slide Skim to Flap'
-    if(touch&&(active.homeward||active.low||active.flock)&&q.key==='E Space')help='Slide Tuck to Flap'
+    if(touch&&(active.burst||active.relay)&&q.key?.includes('Space'))help='속도를 위해 날갯짓으로 미세요'
+    if(touch&&active.homeward&&q.key==='Shift Space')help='스킴에서 날갯짓으로 미세요'
+    if(touch&&(active.homeward||active.low||active.flock)&&q.key==='E Space')help='터크에서 날갯짓으로 미세요'
     if(touch&&(active.turn||active.flock&&q.key?.startsWith('Shift'))){
-      if(q.key==='Shift Z →'&&!input.focus)help='Slide Skim towards Focus'
-      if(q.key==='Shift Z ←'&&!input.focus)help='Slide to Focus and bank left'
-      if(q.action==='Release the turn and Focus')help='Centre and slide back to Skim'
+      if(q.key==='Shift Z →'&&!input.focus)help='스킴에서 포커스로 미세요'
+      if(q.key==='Shift Z ←'&&!input.focus)help='포커스로 밀고 왼쪽으로 기울이세요'
+      if(q.action==='턴과 포커스를 놓으세요')help='가운데로 두고 스킴으로 다시 미세요'
     }
-    if(touch&&active.side&&q.key?.includes('Space'))help='Slide to Flap and bank '+(q.key.endsWith('←')?'left':'right')
+    if(touch&&active.side&&q.key?.includes('Space'))help='날갯짓으로 밀고 '+(q.key.endsWith('←')?'왼쪽':'오른쪽')+'으로 기울이세요'
     put(note,help)
     keys(q.miss?'R':extra?'B':boat?'J':q.done?touch?'':'N':touch&&q.key?.includes('Space')?'Space':touch&&q.key?.startsWith('E Z ')?q.key.slice(-1):q.key||'',input)
     const mode=q.miss?'miss':q.done?'done':ready?'ready':q.tone||'run'

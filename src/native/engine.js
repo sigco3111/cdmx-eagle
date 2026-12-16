@@ -156,9 +156,9 @@ async function bindCity(gpu,globals,geometryLayout,sceneReady){
   ])
   const shore=bathymetry(gpu,city)
   const surface={...waterline(gpu,lakeField.water,gravity,shore),buoyancy}
-  loading('Stirring the crowds',.8)
+  loading('군중 깨우는 중',.8)
   const draws=await indirect(gpu,scene,cullCode,actors,depthFieldCode,city.occluders,surface,clothCode,quillCode,geometryLayout)
-  loading('Casting light and shadow',.853)
+  loading('빛과 그림자 드리우는 중',.853)
   gpu.info.preparation.crowds=performance.now()
   const [grounding,streets]=await Promise.all([
     footlights(gpu,globals,frameCode,draws.cast,scene),
@@ -316,7 +316,7 @@ async function buildRenderer(gpu,sceneReady){
   }
   const ribbon=buffer('Tapering ribbons',new Uint16Array(leaves),GPUBufferUsage.INDEX)
   const primaryPeel=[edgeMask,edgeLighting],secondaryPeel=[lakeMask,lakeLighting]
-  loading('Casting light and shadow',.93)
+  loading('빛과 그림자 드리우는 중',.93)
   const [litter,pavement,contact]=await Promise.all([
     leafJob,
     dust(gpu,draws.cast,scene.company,air),
@@ -512,7 +512,7 @@ async function buildRenderer(gpu,sceneReady){
       const drain=batches.length%4===3||label==='Wind shelter and bed'||label==='Skylight'
       if(drain)await device.queue.onSubmittedWorkDone()
       batches.push([label,performance.now()-begin,drain])
-      if(batches.length%7===0)loading('Lighting the city',.931+.028*Math.min(1,batches.length/71))
+      if(batches.length%7===0)loading('도시에 불 밝히는 중',.931+.028*Math.min(1,batches.length/71))
       return encode()
     }
     const c=camera.position

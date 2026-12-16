@@ -1,6 +1,8 @@
 @import '@fontsource/cinzel/latin-600.css';
+@import '@fontsource/noto-serif-kr/600.css';
+@import '@fontsource/noto-sans-kr/600.css';
 @import '@fontsource-variable/manrope/index.css';
-:root{font-family:'Manrope Variable',sans-serif;font-weight:600;color:#fffaf0;--gold:#ffda8d;--line:#ffe3ab56;--inset:clamp(19px,3vw,58px);--title:'Cinzel',Georgia,serif}
+:root{font-family:'Manrope Variable','Noto Sans KR',sans-serif;font-weight:600;color:#fffaf0;--gold:#ffda8d;--line:#ffe3ab56;--inset:clamp(19px,3vw,58px);--title:'Cinzel','Noto Serif KR',Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#142228;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 [hidden],.touch{display:none!important}
@@ -182,3 +184,7 @@ body.touring #hud button{pointer-events:none}
 #sunStations button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 #sunStations+#resumeBar{margin-top:12px}
 @media(max-width:550px),(max-height:680px){#sunStations{gap:4px;margin-top:8px}#sunStations span{font-size:9px;letter-spacing:0}#sunStations button{font-size:10px;padding:4px 6px}}
+
+/* Korean text: no uppercase transform, tighter tracking */
+:lang(ko) *{text-transform:none!important;letter-spacing:.01em!important}
+:lang(ko) kbd{letter-spacing:.02em!important}

@@ -42,8 +42,8 @@ function talonDial(tip){
       for(const i of [left,rise,drop,right])i.firstChild.hidden=pad
       kick.querySelector('kbd').textContent=labels?.Space||'Space'
     }
-    rise.lastChild.textContent=pad?'Pull back':'Over'
-    drop.lastChild.textContent=pad?'Push forward':'Dive'
+    rise.lastChild.textContent=pad?'당기기':'위로'
+    drop.lastChild.textContent=pad?'밀기':'아래로'
     rise.hidden=!!foot.lintel
     drop.hidden=s.p.y<=Math.max(s.floor||0,foot.solid.lo)+.48
     const t=foot.span?.282+.718*foot.eta/foot.span:Math.max(0,1-(s.elapsed-foot.at)/foot.beat)*(foot.lead?.282:1)
@@ -81,11 +81,11 @@ export function instruments(){
     focus.hidden=speed>.9||choose
     if(!focus.hidden){
       const angle=Math.max(0,Math.round(180*s.focusSweep/Math.PI/5)*5)
-      const title=foot?(foot.down?'Talon dive':'Talon climb'):s.focusTurn>.018&&angle?'Focus   '+angle+'°':speed<.314?'Focus   ¼×':s.slide?'Talon slide':'Wall spring'
+      const title=foot?(foot.down?'발톱 다이브':'발톱 상승'):s.focusTurn>.018&&angle?'포커스   '+angle+'°':speed<.314?'포커스   ¼×':s.slide?'발톱 미끄러지기':'벽 차기'
       if(focus.textContent!==title)focus.textContent=title
     }
     if(looking){
-      const text=view==='watch'?'Live · release to return':'Looking back'
+      const text=view==='watch'?'실시간 · 놓으면 돌아옴':'뒤 보는 중'
       if(watch.textContent!==text)watch.textContent=text
     }
     const glance=Math.max(s.lastTouch?.at??-9,s.lastHull?.at??-9,s.lastGoods?.at??-9,s.lastSnatch?.at??-9)
@@ -118,7 +118,7 @@ export function instruments(){
       const limp=now>l.expires
       if(limp&&!element.classList.contains('broken')){
         element.classList.add('broken')
-        mark.textContent=l.points===record?'Personal best':'Line complete'
+        mark.textContent=l.points===record?'개인 최고 기록':'라인 완료'
       }
       element.hidden=now>l.expires+1.72
       const length=Math.round(160*Math.max(0,(l.expires-now)/4.85))
@@ -140,10 +140,10 @@ export function instruments(){
     if(help){
       const action=aperture&&!lift?'E':'Space'
       const button=input.labels?.[action]||action
-      const finger=aperture&&!lift?'Hold tuck':'Tap flap'
+      const finger=aperture&&!lift?'터크 유지':'날갯짓 탭'
       if(keycap&&keycap.textContent!==button)keycap.textContent=button
       if(touch&&touch.textContent!==finger)touch.textContent=finger
-      const name=burst?'Window burst':lift?'Lift to sill':aperture?'Window':push?'Push off':kick?'Breach':recover?'Recover':skip?(s.carry?'Flower skip':'Skip'):'Vault'
+      const name=burst?'창문 폭발':lift?'창턱 오르기':aperture?'창문':push?'차고 나가기':kick?'돌파':recover?'회복':skip?(s.carry?'꽃 물수제비':'물수제비'):'뛰어넘기'
       if($('maneuver').textContent!==name)$('maneuver').textContent=name
       // Add the second control only once both feet are settled.
       // The initial reach, post turn and the edge of a jump stay clear.

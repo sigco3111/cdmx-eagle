@@ -37,7 +37,7 @@ export function photoMode(canvas,camera,eagle,state,paint,onToggle){
   function frame(){
     if(!invalid)return
     invalid=false
-    show.textContent=panorama?'Show eagle':'Hide eagle'
+    show.textContent=panorama?'독수리 보이기':'독수리 숨기기'
     eagle.root.visible=!panorama
     if(panorama){
       camera.position.copy(state.p)

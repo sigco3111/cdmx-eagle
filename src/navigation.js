@@ -104,7 +104,7 @@ function mapSystem(city){
     if(!full){
       ctx.save();ctx.translate(sin(yaw-PI/2)*154,-cos(yaw-PI/2)*154)
       circle(ctx,17,'#172321','#e9ce8e',1.5)
-      ctx.fillStyle='#ffebbe';ctx.font='bold 20px Georgia';ctx.textAlign='center';ctx.fillText('N',0,7);ctx.restore()
+      ctx.fillStyle='#ffebbe';ctx.font='bold 20px Georgia';ctx.textAlign='center';ctx.fillText('북',0,7);ctx.restore()
     }
   }
   return draw
@@ -122,7 +122,7 @@ function compass(ctx,heading,target){
     if(Math.abs(x)>209)continue
     if(i%9===0){
       ctx.textAlign='center';ctx.font=(i%18===0?'700 15px':'600 10px')+' "Manrope Variable",sans-serif'
-      ctx.fillText(['E','SE','S','SW','W','NW','N','NE'][i/9],x,21)
+      ctx.fillText(['동','남동','남','남서','서','북서','북','북동'][i/9],x,21)
     }
     const h=i%9===0?7:i%3===0?5:3
     ctx.fillRect(x-.5,30-h,1,h)
@@ -139,7 +139,7 @@ const courses=[
 ]
 const saved=k=>{try{return Number(localStorage.getItem('eagle1519-'+k))||0}catch{return 0}}
 const save=(k,n)=>{try{localStorage.setItem('eagle1519-'+k,n)}catch{}}
-const clock=n=>n.toFixed(2)+'s'
+const clock=n=>n.toFixed(2)+'초'
 
 export function navigation(scene,pilot,audio,city,{departures=starts,restart,trials}={}){
   const state=pilot.state
@@ -152,7 +152,7 @@ export function navigation(scene,pilot,audio,city,{departures=starts,restart,tri
   }))
   scene.gates=meshes
   const found=new Set()
-  const names=[['Templo Mayor',0,-51,66],['Temple of the Wind',-47,63,31],['Canal market',-33,211,27],['Chinampas',-489,325,82],['Eastern market',29,-270,37],['Northern causeway',-692,0,59],['Lake Texcoco',0,733,81]]
+  const names=[['템플로 마요르',0,-51,66],['바람의 신전',-47,63,31],['운하 시장',-33,211,27],['치남파',-489,325,82],['동쪽 시장',29,-270,37],['북쪽 둑길',-692,0,59],['텍스코코 호수',0,733,81]]
   function toast(title,tag='',t=2.3){
     const n=$('notice')
     n.children[0].innerText=tag;n.children[1].innerText=title
@@ -236,7 +236,7 @@ export function navigation(scene,pilot,audio,city,{departures=starts,restart,tri
         found.add(name);toast(name,'Discovered  ·  '+found.size+' / '+names.length);audio?.chime('discover')
       }
       if(hypot(p.x,p.z)>845&&notified!=='return'){
-        toast('Returning to the island','Lake Texcoco');notified='return'
+        toast('섬으로 돌아가는 중','텍스코코 호수');notified='return'
       }else if(hypot(p.x,p.z)<820)notified=''
     }
     if(time-lastPaint<.04&&!force)return

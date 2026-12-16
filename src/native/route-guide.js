@@ -89,16 +89,16 @@ function crossing(run,s,touch){
     run.straight=s.elapsed
   }
   if(s.lastBreach?.at>run.straight){
-    if(run.index<n+3)return announce('Glide','range','↑')
-    return announce(touch?'Hold Tuck':'Hold E · tuck','go','↓')
+    if(run.index<n+3)return announce('활공','range','↑')
+    return announce(touch?'터크 유지':'E · 터크 유지','go','↓')
   }
-  if(s.waterRun?.release)return announce('Rise','range','↑')
-  if(breachCue(s)&&levelStroke(s))return announce(touch?'Release · tap Flap':'Release F · tap Space','level','↑')
+  if(s.waterRun?.release)return announce('상승','range','↑')
+  if(breachCue(s)&&levelStroke(s))return announce(touch?'놓기 · 날갯짓 탭':'F 놓기 · Space 탭','level','↑')
   // Allow a full pitch change from the last vault. A late switch
   // leaves the opening stroke in the path of the next bow.
   if(s.p.z-below.z<24.84||s.waterRun||s.entryPitch)
-    return announce(touch?'Switch to Plunge':'Release Shift · hold F','go','↓')
-  return announce(touch?'Centre stick':'Release D','level','↑')
+    return announce(touch?'잠수로 전환':'Shift 놓기 · F 유지','go','↓')
+  return announce(touch?'스틱 가운데로':'D 놓기','level','↑')
 }
 // The outgoing side of the bow is behind the rider. Signal the return
 // from the actual heading and turn rate, allowing for the reaction time
@@ -109,8 +109,8 @@ function roundBow(run,s,touch,where){
   if(!run.bendAt){
     const left=s.p.z-gate.z
     if(run.index<2||left>4+.186*s.speed*run.pace){
-      if(run.index<1)return announce(touch?'Skim':'Hold Shift','tip','↑')
-      return announce(touch?'Ready Brake + Flap':'Ready Q + Space + ←','prepare','↰')
+      if(run.index<1)return announce(touch?'스킴':'Shift 유지','tip','↑')
+      return announce(touch?'제동 + 날갯짓 준비':'Q + Space + ← 준비','prepare','↰')
     }
     run.bendAt=wall
   }
@@ -128,11 +128,11 @@ function roundBow(run,s,touch,where){
   if(!run.releaseAt&&forward>=PI-.019)run.releaseAt=s.elapsed
   if(!run.releaseAt){
     const hold=s.turn>.75&&s.pivot>.51
-    return announce(touch?(hold?'Hold both thumbs':'Left · Brake to Flap'):
-      (hold?'Hold Q + Space + ←':'Q + Space + ←'),'go','↰')
+    return announce(touch?(hold?'두 엄지 유지':'왼쪽 · 제동에서 날갯짓으로'):
+      (hold?'Q + Space + ← 유지':'Q + Space + ←'),'go','↰')
   }
   if(run.index<4||s.elapsed-run.releaseAt<.64)
-    return announce(touch?'Let go · hold Skim':'Let go · hold Shift','level','↑')
+    return announce(touch?'놓기 · 스킴 유지':'놓기 · Shift 유지','level','↑')
   return announce(where,'range','↑')
 }
 
@@ -145,16 +145,16 @@ function sprint(run,s,touch,where){
   const eta=along/Math.max(11,s.speed)
   if(eta<1)run.diving=true
   if(run.diving){
-    if(s.waterRun?.release||!s.waterRun&&s.lastBreach)return announce('Glide  ·  '+where,'range','↑')
-    if(eta<.205&&breachCue(s)&&levelStroke(s))return announce(touch?'Release · tap Flap':'Release F · tap Space','go','↑')
-    return announce(touch?'Switch to Plunge':'Release Shift · hold F','level','↓')
+    if(s.waterRun?.release||!s.waterRun&&s.lastBreach)return announce('활공  ·  '+where,'range','↑')
+    if(eta<.205&&breachCue(s)&&levelStroke(s))return announce(touch?'놓기 · 날갯짓 탭':'F 놓기 · Space 탭','go','↑')
+    return announce(touch?'잠수로 전환':'Shift 놓기 · F 유지','level','↓')
   }
   const n=s.line.counts.skip||0
-  if(eta<=2.38||n>=4)return announce(touch?'Skim · ready Plunge':'Hold Shift · ready F','prepare','↓')
-  if(skipCall(s))return announce(touch?'Flap · skip':'Tap Space · skip','go','↑')
+  if(eta<=2.38||n>=4)return announce(touch?'스킴 · 잠수 준비':'Shift 유지 · F 준비','prepare','↓')
+  if(skipCall(s))return announce(touch?'날갯짓 · 건너뛰기':'Space 탭 · 건너뛰기','go','↑')
   const count=s.moments.filter(e=>e.kind==='skip'&&e.precise).length
-  const score=n?' · '+count+' perfect':''
-  return announce((touch?'Hold Skim':'Hold Shift')+score,'range','↑')
+  const score=n?' · '+count+'개 완벽':''
+  return announce((touch?'스킴 유지':'Shift 유지')+score,'range','↑')
 }
 
 // Signal a change of bank just before entry, then the kick. The
@@ -164,12 +164,12 @@ function sprint(run,s,touch,where){
 function keelTurn(run,s,touch,where){
   const time=s.raceTime??s.elapsed,q=s.waterRun
   if(s.lastBreach){
-    if(s.elapsed-s.lastBreach.at<.058)return announce('Rise','range','↑')
-    if(s.elapsed-s.lastBreach.at<1.1)return announce(touch?'Hold Skim':'Hold Shift','go','↑')
+    if(s.elapsed-s.lastBreach.at<.058)return announce('상승','range','↑')
+    if(s.elapsed-s.lastBreach.at<1.1)return announce(touch?'스킴 유지':'Shift 유지','go','↑')
     return announce(where,'range')
   }
   if(!run.turnAt){
-    if(s.p.z>250.94||run.index===0)return announce(touch?'Plunge · ready left':'Hold F · ready A','prepare','↰')
+    if(s.p.z>250.94||run.index===0)return announce(touch?'잠수 · 왼쪽 준비':'F 유지 · A 준비','prepare','↰')
     run.turnAt=time
   }
   if(!run.reaction&&s.turn>.16)run.reaction=Math.max(.116,Math.min(.295,time-run.turnAt-.019))
@@ -180,30 +180,30 @@ function keelTurn(run,s,touch,where){
     const delay=.134+.307*(run.reaction??.181)
     if(q.turn+omega*(delay*run.pace+.026)>=PI-.012)run.kick=true
   }
-  if(q?.boost)return announce('Rise','range','↑')
-  if(run.kick||q?.release)return announce(touch?'Lift both · tap Flap':'Let go · tap Space','level','↑')
-  return announce(touch?'Plunge · hard left':'Hold F + A','go','↰')
+  if(q?.boost)return announce('상승','range','↑')
+  if(run.kick||q?.release)return announce(touch?'둘 다 떼기 · 날갯짓 탭':'놓기 · Space 탭','level','↑')
+  return announce(touch?'잠수 · 강한 왼쪽':'F + A 유지','go','↰')
 }
 
 export function guide(run,s,touch){
   const c=run.course,i=run.index,target=c.gates[i],p=s.p
-  if(run.behind)return announce('Gate missed','miss')
+  if(run.behind)return announce('게이트 놓침','miss')
   const dist=hypot(target.x-p.x,target.z-p.z)
   const where=Math.max(1,Math.round(dist))+' m'
   const key=(cmd,action)=>touch?action:cmd+'  '+action
   if(c.opening&&s.elapsed===run.started)return announce(c.opening[touch?1:0],'start','›')
   if(c.key==='line'){
-    if(s.elapsed===run.started)return announce('Beat '+clock(c.reference.time),'start','›')
+    if(s.elapsed===run.started)return announce('기록 경신 '+clock(c.reference.time),'start','›')
     const next=c.gates[i+1]
     const down=target.y<-.43
     if(!down&&s.waterRun){
-      if(breachCue(s)&&levelStroke(s))return announce(touch?'Release · tap Flap':'Release F · tap Space','level','↑')
-      return announce(s.waterRun.release?'Rise':touch?'Release Plunge':'Release F','go','↑')
+      if(breachCue(s)&&levelStroke(s))return announce(touch?'놓기 · 날갯짓 탭':'F 놓기 · Space 탭','level','↑')
+      return announce(s.waterRun.release?'상승':touch?'잠수 해제':'F 놓기','go','↑')
     }
-    if(down&&p.y>-.34)return announce(key('F','Plunge'),'go','↓')
+    if(down&&p.y>-.34)return announce(key('F','잠수'),'go','↓')
     const bearing=wrap(atan2(target.x-p.x,p.z-target.z)-s.heading)
     if(abs(bearing)>.167&&dist>4)return announce(where,'prepare',bearing>0?'↱':'↰')
-    if(next?.y<-.43&&!down&&dist<9)return announce('Dive next','prepare','↓')
+    if(next?.y<-.43&&!down&&dist<9)return announce('다음은 다이브','prepare','↓')
     const dy=target.y-p.y
     return announce(where,'range',abs(dy)>2.41?(dy>0?'↑':'↓'):'')
   }
@@ -216,25 +216,25 @@ export function guide(run,s,touch){
   }
   if(c.slalom){
     const side=bankCall(run,s),right=side>0
-    const name=right?'right':'left',code=right?'D':'A'
-    const value=s.turn*side<-.31?(touch?'Hold '+name:'Hold '+code)+'  ·  '+where:key(code,'Bank '+name)
+    const name=right?'오른쪽':'왼쪽',code=right?'D':'A'
+    const value=s.turn*side<-.31?(touch?'유지 '+name:'유지 '+code)+'  ·  '+where:key(code,name+'으로 기울이기')
     return announce(value,name,right?'↱':'↰')
   }
   if(c.key==='under'){
-    if(breachCue(s)&&levelStroke(s))return announce(touch?'Release · tap Flap':'Release F · tap Space','go','↑')
-    if(s.waterRun?.release||s.lastBreach)return announce('Glide  ·  '+where,'level','↑')
-    return announce(touch?'Hold Plunge':'Hold F','prepare','↓')
+    if(breachCue(s)&&levelStroke(s))return announce(touch?'놓기 · 날갯짓 탭':'F 놓기 · Space 탭','go','↑')
+    if(s.waterRun?.release||s.lastBreach)return announce('활공  ·  '+where,'level','↑')
+    return announce(touch?'잠수 유지':'F 유지','prepare','↓')
   }
   if(c.key==='loom'){
     if(i===0)return announce(c.opening[touch?1:0],'prepare','↓')
-    if(i===1)return announce(touch?'Release Tuck · Skim only':'Release W + E · keep Shift','level','↑')
-    return announce(touch?'Keep Skim':'Keep Shift','range')
+    if(i===1)return announce(touch?'터크 해제 · 스킴만':'W + E 놓기 · Shift 유지','level','↑')
+    return announce(touch?'스킴 유지':'Shift 유지','range')
   }
   if(c.key==='baskets'){
     if(i===0)return announce(c.opening[touch?1:0],'prepare','↓')
-    if(i===1)return announce(touch?'Skim only':'Release W · keep Shift','level','↑')
-    if(i===2)return announce(touch?'Skim + Plunge':'Hold F + Shift','go','↓')
-    if(i===3)return announce(touch?'Release Plunge':'Release F · keep Shift','level','↑')
+    if(i===1)return announce(touch?'스킴만':'W 놓기 · Shift 유지','level','↑')
+    if(i===2)return announce(touch?'스킴 + 잠수':'F + Shift 유지','go','↓')
+    if(i===3)return announce(touch?'잠수 해제':'F 놓기 · Shift 유지','level','↑')
     return announce(where,'range')
   }
   if(c.turns)for(const [at,k] of c.turns){
@@ -244,28 +244,28 @@ export function guide(run,s,touch){
     // not delay the cue, especially when the entry is near one bank.
     const along=(p.x-target.x)*cos(exit)+(p.z-target.z)*sin(exit)
     const lead=Math.max(2,Math.min(6,s.speed*.205))
-    if(i===at&&along>lead)return announce('Right in '+Math.max(1,Math.round(along-lead))+' m','prepare','↱')
-    if(delta>.349)return announce(key('D','Bank right'),'go','↱')
-    if(delta>-.092)return announce(touch?'Centre stick':'Release D','level','↑')
+    if(i===at&&along>lead)return announce('오른쪽 '+Math.max(1,Math.round(along-lead))+'m 앞','prepare','↱')
+    if(delta>.349)return announce(key('D','오른쪽으로 기울이기'),'go','↱')
+    if(delta>-.092)return announce(touch?'스틱 가운데로':'D 놓기','level','↑')
   }
   if(c.climb){
-    if(i===c.climb[0]&&dist>4)return announce('Climb in '+where,'prepare','↑')
+    if(i===c.climb[0]&&dist>4)return announce('상승 '+where+' 앞','prepare','↑')
     if(i<=c.climb[1]&&i>=c.climb[0]){
-      if(i===c.climb[1]&&dist<14)return announce(dist>3?'Dive in '+where:touch?'Skim only':'Shift only · dive','go','↓')
-      return announce(key('S','Climb')+' + '+(touch?'Flap':'Space'),'go','↑')
+      if(i===c.climb[1]&&dist<14)return announce(dist>3?'다이브 '+where+' 앞':touch?'스킴만':'Shift만 · 다이브','go','↓')
+      return announce(key('S','상승')+' + '+(touch?'날갯짓':'Space'),'go','↑')
     }
-    if(i>c.climb[1])return announce(touch?'Skim only':'Shift only · dive','go','↓')
+    if(i>c.climb[1])return announce(touch?'스킴만':'Shift만 · 다이브','go','↓')
   }
   const below=target.y-p.y
   const direction=wrap(atan2(target.x-p.x,p.z-target.z)-s.heading)
   if(Math.abs(direction)>.35&&dist>6)return announce(where,'prepare',direction<0?'←':'→')
   if(c.feat==='centres'){
     const sign=abs(below)>4?(below>0?'↑':'↓'):''
-    return announce(where+'  ·  '+run.centres+' centres','range',sign)
+    return announce(where+'  ·  중심 '+run.centres+'개','range',sign)
   }
   if(i===0&&s.elapsed-run.started<1.12){
-    if(c.key==='quay')return announce(key('E','Hold tuck'),'tip')
-    if(['bows','water','porter','reed'].includes(c.key))return announce(key('Shift','Skim'),'tip')
+    if(c.key==='quay')return announce(key('E','터크 유지'),'tip')
+    if(['bows','water','porter','reed'].includes(c.key))return announce(key('Shift','스킴'),'tip')
     return announce(c.tip,'tip')
   }
   return announce(where,'range',abs(below)>6?(below>0?'↑':'↓'):'')

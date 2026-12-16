@@ -1,10 +1,10 @@
 export async function graphics(canvas,onError){
-  if(!navigator.gpu)throw Error('WebGPU unavailable. Open in a recent Chrome on this Mac.')
+  if(!navigator.gpu)throw Error('WebGPU를 사용할 수 없습니다. 이 Mac의 최신 Chrome에서 여세요.')
   const adapter=await navigator.gpu.requestAdapter({powerPreference:'high-performance'})
-  if(!adapter)throw Error('Cannot access a hardware WebGPU adapter.')
+  if(!adapter)throw Error('하드웨어 WebGPU 어댑터에 접근할 수 없습니다.')
   const optional=['indirect-first-instance','timestamp-query','clip-distances']
   const requested=optional.filter(f=>adapter.features.has(f))
-  if(!requested.includes('indirect-first-instance'))throw Error('This game requires indirect-first-instance.')
+  if(!requested.includes('indirect-first-instance'))throw Error('이 게임은 indirect-first-instance 기능이 필요합니다.')
   const query=new URLSearchParams(location.search)
   const deferred=query.get('review')==='buffer'&&query.get('lighting')==='late'&&
     adapter.info.architecture==='swiftshader'&&adapter.limits.maxColorAttachmentBytesPerSample>=128
@@ -15,7 +15,7 @@ export async function graphics(canvas,onError){
   const info={vendor,architecture,description,platform,requested,shaders:[],errors:[],lighting:deferred?'late':'forward'}
   const fail=(error)=>{const msg=error?.message||String(error);info.errors.push(msg);onError(msg)}
   device.addEventListener('uncapturederror',e=>{e.preventDefault();fail(e.error)})
-  device.lost.then(data=>{if(data.reason!=='destroyed')fail('GPU device lost. '+data.message)})
+  device.lost.then(data=>{if(data.reason!=='destroyed')fail('GPU 장치 연결 끊김. '+data.message)})
   // A local headless review can read the final display pass back from
   // WebGPU without a window-system swap chain. All passes and the display
   // format match play. There is no CPU rendering or readback in play.

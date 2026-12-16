@@ -21,7 +21,7 @@ export function padHints(){
   bind(document.querySelector('#tour .key'),'X')
   bind(document.querySelector('#replayExit kbd'),'B')
   bind(document.querySelector('#raceLine kbd'),'LB')
-  const lines=['LB  RB   Lists','D-pad   Choose','A   Fly','B   Back']
+  const lines=['LB  RB   목록','D-pad   선택','A   비행','B   뒤로']
   for(const [i,q] of [...$('guideKeys').children].entries())bind(q,lines[i])
   let on=false
   return {

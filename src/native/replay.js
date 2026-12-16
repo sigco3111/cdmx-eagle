@@ -11,10 +11,10 @@ import {intersect,traffic} from './clearance.js'
 const $=id=>document.getElementById(id)
 const {min,max,sin,cos,abs,hypot}=Math
 const rank={window:8.81,push:6.92,corner:7.13,wall:4.11,snatch:10.64,capsize:11,overboard:9,kneel:7,sit:7,stumble:5,reel:5,hairpin:5,breach:5,rock:4,brace:4,vault:3,skip:3,thread:2,carve:2,graze:2,span:1}
-const name={capsize:'Capsize',rock:'Rocking the boat',overboard:'Overboard',kneel:'A close call',sit:'Off balance',stumble:'A missed step',reel:'Rocking the boat',brace:'Duck!',breach:'Through the water'}
+const name={capsize:'전복',rock:'배 흔들기',overboard:'물에 빠짐',kneel:'아슬아슬',sit:'균형 흔들림',stumble:'헛디딤',reel:'배 흔들기',brace:'몸을 숙여!',breach:'물 속을 지나'}
 const market={shatter:6.31,cloth:4.39,garland:4.13,scatter:3.9,pluck:3.48,rattle:2,petals:4.24,herbs:3.96}
-const display={shatter:'Broken pottery',cloth:'Through the cloth',garland:'On a string',scatter:'Loose wares',pluck:'Just a touch',rattle:'A glancing blow',
-  petals:'Petal sweep',herbs:'Herbs aloft'}
+const display={shatter:'깨진 항아리',cloth:'옷감 사이로',garland:'줄에 매달려',scatter:'흩어진 물건',pluck:'살짝 스침',rattle:'스치는 충돌',
+  petals:'꽃잎 쓸기',herbs:'날아오른 풀'}
 const value=e=>e.blossom!=null?10.71:e.dropped?8.31:e.site===undefined?rank[e.kind]||impactValue(e):market[e.kind]
 const water=e=>e.kind==='breach'||e.kind==='skip'
 const turning=e=>e?.kind==='hairpin'||e?.kind==='corner'
@@ -364,7 +364,7 @@ export function playback(game,paint,toast,relaunch){
     const row=take.ready(launchTime())
     practise.hidden=!row
     if(!row)return
-    const label=(!paused&&focus)||elapsed-row.elapsed>.06?'Try approach':'Fly from here'
+    const label=(!paused&&focus)||elapsed-row.elapsed>.06?'접근 연습':'여기서부터 비행'
     const span=practise.firstChild
     if(span.textContent!==label)span.textContent=label
   }
@@ -385,21 +385,21 @@ export function playback(game,paint,toast,relaunch){
   }
   function title(){
     offerLaunch()
-    $('replayView').textContent=show?'Close-up':'Chase'
-    $('replayPlay').textContent=paused?'Play':'Pause'
-    const carried={maize:'Scattered maize',cloth:'Loose rolls',pottery:'Falling bowls'}
-    const turn=focus?.reverse&&focus.kind!=='corner'?(focus.craft!=null?'Keel turn':'Deep turn'):null
-    $('replayName').textContent=focus?(turn||(focus.split?'Hull split':null)||carried[focus.carry]||impactName(focus)||name[focus.kind]||display[focus.kind]||focus.label):subjects.length>1?'Full pass':'Last flight'
+    $('replayView').textContent=show?'클로즈업':'추적'
+    $('replayPlay').textContent=paused?'재생':'일시정지'
+    const carried={maize:'흩어진 옥수수',cloth:'풀어진 옷감',pottery:'떨어지는 그릇'}
+    const turn=focus?.reverse&&focus.kind!=='corner'?(focus.craft!=null?'용골 턴':'깊은 턴'):null
+    $('replayName').textContent=focus?(turn||(focus.split?'선체 가르기':null)||carried[focus.carry]||impactName(focus)||name[focus.kind]||display[focus.kind]||focus.label):subjects.length>1?'전체 통과':'지난 비행'
     $('earlier').hidden=$('later').hidden=subjects.length<2
   }
   function enter(time){
     if(take)return
     const current=tape.open(pilot.state,time)
-    if(!current){toast('Fly a little further','Replay',1.4);return}
+    if(!current){toast('조금 더 날아보세요','리플레이',1.4);return}
     take=current
     line=take.line()
     race.hidden=!line
-    if(line)race.title='Race your last '+line.course.par.toFixed(2)+' s through '+line.course.gates.length+' gates'
+    if(line)race.title='지난 기록 '+line.course.par.toFixed(2)+'초, 게이트 '+line.course.gates.length+'개를 레이스하세요'
     const favorite=select(take.events,take.end)
     subjects=highlights(take.events,favorite)
     paused=false

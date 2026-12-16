@@ -77,7 +77,7 @@ test('A wide approach gets the same turn cue as a central one, with speed-depend
       assert.equal(guide(run,s,false).mode,'go')
       s.heading=angle-.31
       assert.equal(guide(run,s,false).mode,'level')
-      assert.equal(guide(run,s,true).value,'Centre stick')
+      assert.equal(guide(run,s,true).value,'스틱 가운데로')
     }
   }
 })
